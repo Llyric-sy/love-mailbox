@@ -39,6 +39,15 @@
     menu.appendChild(b);
   }
 
+  if (menu && !menu.querySelector('[data-month="december"]')) {
+    const b = document.createElement('button');
+    b.className = 'month-card';
+    b.type = 'button';
+    b.dataset.month = 'december';
+    b.innerHTML = '<span class="month-name">december</span><span class="month-subtitle">on our frequency.</span>';
+    menu.appendChild(b);
+  }
+
   const themes = {
     february: ['first pages.', '♥', 'little beginnings.'],
     march: ['growing closer.', '✦', 'soft things taking shape.'],
@@ -60,6 +69,12 @@
   body.mailbox-page #monthMenu .month-card[data-month="october"]::after{content:"to and from."!important;color:#9a806f!important}
   body.mailbox-page #monthMenu .month-card[data-month="november"]::before{content:"nov"!important;color:#5f4639!important}
   body.mailbox-page #monthMenu .month-card[data-month="november"]::after{content:""!important;display:none!important}
+  body.mailbox-page #monthMenu .month-card[data-month="december"]::before{content:"dec"!important;color:#5f4639!important}
+  body.mailbox-page #monthMenu .month-card[data-month="december"]::after{content:"on our frequency."!important;color:#9a806f!important}
+  .dec-index-row{position:relative;min-width:0}
+  .dec-index-row>.sep-index-card{width:100%;display:block}
+  .dec-index-row>.favourite-star{position:absolute;right:13px;top:11px;width:30px;height:30px;border:0;background:transparent;font-size:1.3rem;cursor:pointer;padding:0}
+  .dec-index-row>.favourite-star[aria-pressed="true"]{color:#b88d5b!important;opacity:1!important}
   @media(min-width:981px){body.mailbox-page:not(.desktop-month-open) #monthMenu.month-menu{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
 
   body.mailbox-page .month-section.unified-month{width:min(1160px,96vw)!important;max-width:none!important;margin:12px auto 0!important}
@@ -84,7 +99,7 @@
   /* desktop: picker remains visible, selected month opens below */
   @media(min-width:721px){
     body.mailbox-page #monthMenu.hidden{display:grid!important}
-    body.mailbox-page.desktop-month-open #monthMenu{width:min(1280px,96vw)!important;max-width:1280px!important;margin:16px auto 12px!important;grid-template-columns:repeat(10,minmax(0,1fr))!important;gap:10px!important}
+    body.mailbox-page.desktop-month-open #monthMenu{width:min(1280px,96vw)!important;max-width:1280px!important;margin:16px auto 12px!important;grid-template-columns:repeat(11,minmax(0,1fr))!important;gap:10px!important}
     body.mailbox-page.desktop-month-open #monthMenu .month-card{aspect-ratio:1/1!important;min-height:0!important;padding:10px!important;border-radius:18px!important}
     body.mailbox-page.desktop-month-open #monthMenu .month-card::before{font-size:1.02rem!important}
     body.mailbox-page.desktop-month-open #monthMenu .month-card::after{margin-top:6px!important;font-size:.52rem!important}
@@ -697,15 +712,74 @@
     return section;
   }
 
+  let desktopDecemberSection = null;
+  function ensureDesktopDecemberSection() {
+    if (desktopDecemberSection) return desktopDecemberSection;
+    const section = document.createElement('section');
+    section.id = 'desktop-december';
+    section.className = 'desktop-september-section hidden';
+    section.innerHTML = '<div class="month-header"><div class="unified-heading"><h3>december</h3><p class="section-subtitle">on our frequency.</p></div></div><div class="unified-month-layout"><aside class="month-art-panel"><div class="month-art-card" aria-hidden="true"><div class="month-art-symbol">♫</div><div class="month-art-title">december.</div><div class="month-art-note">on our frequency.</div></div></aside><div class="month-letters-pane"><div class="sep-index-grid"></div></div></div>';
+    const grid = section.querySelector('.sep-index-grid');
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    for (const entry of (window.DECEMBER_TRACKS || [])) {
+      const title = 'dec ' + String(entry.day).padStart(2, '0');
+      const row = document.createElement('div');
+      row.className = 'dec-index-row';
+      const card = document.createElement('button');
+      card.className = 'sep-index-card';
+      card.type = 'button';
+      card.textContent = title;
+      row.appendChild(card);
+      if (new Date(2026, 11, entry.day) > today) {
+        card.disabled = true;
+        card.classList.add('locked');
+      } else {
+        card.onclick = () => { location.href = 'december.html?day=' + entry.day; };
+        const id = 'december-' + title;
+        const star = document.createElement('button');
+        star.type = 'button';
+        star.className = 'favourite-star';
+        const refresh = () => {
+          const fav = loadFavourites().includes(id);
+          star.textContent = fav ? '★' : '☆';
+          star.setAttribute('aria-pressed', String(fav));
+          star.setAttribute('aria-label', fav ? 'Remove favourite' : 'Add favourite');
+        };
+        refresh();
+        star.onclick = () => {
+          const items = loadFavourites();
+          const i = items.indexOf(id);
+          if (i < 0) items.push(id); else items.splice(i, 1);
+          saveFavourites(items);
+          refresh();
+        };
+        row.appendChild(star);
+      }
+      grid.appendChild(row);
+    }
+    if (!grid.children.length) {
+      const link = document.createElement('a');
+      link.href = 'december.html';
+      link.textContent = 'open december';
+      grid.appendChild(link);
+    }
+    document.body.appendChild(section);
+    desktopDecemberSection = section;
+    return section;
+  }
+
   function hideDesktopMonths() {
     document.querySelectorAll('.month-section').forEach((section) => section.classList.add('hidden'));
     desktopSeptemberSection?.classList.add('hidden');
+    desktopDecemberSection?.classList.add('hidden');
   }
 
   function showDesktopMonth(month) {
     hideDesktopMonths();
     let target = null;
     if (month === 'september') target = ensureDesktopSeptemberSection();
+    else if (month === 'december') target = ensureDesktopDecemberSection();
     else target = document.getElementById(month);
     if (!target) return;
     target.classList.remove('hidden');
@@ -721,6 +795,13 @@
       if (!month) return;
 
       if (window.innerWidth <= 720) {
+        if (month === 'december') {
+          event.preventDefault();
+          event.stopPropagation();
+          event.stopImmediatePropagation();
+          location.href = 'december.html';
+          return;
+        }
         if (month === 'november') {
           event.preventDefault();
           event.stopPropagation();
