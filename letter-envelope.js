@@ -44,7 +44,7 @@
     b.className = 'month-card';
     b.type = 'button';
     b.dataset.month = 'december';
-    b.innerHTML = '<span class="month-name">december</span><span class="month-subtitle">on our frequency.</span>';
+    b.innerHTML = '<span class="month-name">december</span>';
     menu.appendChild(b);
   }
 
@@ -70,7 +70,10 @@
   body.mailbox-page #monthMenu .month-card[data-month="november"]::before{content:"nov"!important;color:#5f4639!important}
   body.mailbox-page #monthMenu .month-card[data-month="november"]::after{content:""!important;display:none!important}
   body.mailbox-page #monthMenu .month-card[data-month="december"]::before{content:"dec"!important;color:#5f4639!important}
-  body.mailbox-page #monthMenu .month-card[data-month="december"]::after{content:"on our frequency."!important;color:#9a806f!important}
+  body.mailbox-page #monthMenu .month-card[data-month="december"]::after{content:none!important;display:none!important}
+  #desktop-december .unified-month-layout{display:block!important;height:auto!important;min-height:0!important;max-height:none!important}
+  #desktop-december .month-letters-pane{width:100%}
+  #desktop-december .sep-index-grid{height:auto;max-height:52vh}
   .dec-index-row{position:relative;min-width:0}
   .dec-index-row>.sep-index-card{width:100%;display:block}
   .dec-index-row>.favourite-star{position:absolute;right:13px;top:11px;width:30px;height:30px;border:0;background:transparent;font-size:1.3rem;cursor:pointer;padding:0}
@@ -718,7 +721,7 @@
     const section = document.createElement('section');
     section.id = 'desktop-december';
     section.className = 'desktop-september-section hidden';
-    section.innerHTML = '<div class="month-header"><div class="unified-heading"><h3>december</h3><p class="section-subtitle">on our frequency.</p></div></div><div class="unified-month-layout"><aside class="month-art-panel"><div class="month-art-card" aria-hidden="true"><div class="month-art-symbol">♫</div><div class="month-art-title">december.</div><div class="month-art-note">on our frequency.</div></div></aside><div class="month-letters-pane"><div class="sep-index-grid"></div></div></div>';
+    section.innerHTML = '<div class="month-header"><div class="unified-heading"><h3>december</h3></div></div><div class="unified-month-layout"><div class="month-letters-pane"><div class="sep-index-grid"></div></div></div>';
     const grid = section.querySelector('.sep-index-grid');
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
