@@ -16,5 +16,50 @@ window.DECEMBER_TRACKS = [
     "color": "#d6a6a4",
     "lyric": "napapangiti mo ang aking puso.",
     "body": "one of my favourite things about you is how easily you make joy appear. sometimes it happens in big ways, and sometimes in the smallest ones - a look, a reply, the way you say something, the way your presence alone can soften the day. you have this quiet magic about you, the kind that does not need to announce itself to be felt. i just end up smiling, and i realise it is because of you. there is something so lovely about being affected by someone that naturally, that gently, that completely. if i had to explain what your magic feels like to me, i think it is this: you make my heart lighter without ever having to try."
+  },
+  {
+    "day": 3,
+    "title": "God Was Showing Off",
+    "artist": "Bruno Mars",
+    "id": "1sVBT215CDmVJvfy1E2OCU",
+    "color": "#d7c9b4",
+    "lyric": "god was showing off while making you.",
+    "body": "i sometimes wonder how someone could possess so many things i find beautiful. your eyes, your features, the way you carry yourself, and the person beneath it all. if creation is an art, then whoever made you must have taken particular pride in their work. you are an extraordinary composition, my love."
+  },
+  {
+    "day": 4,
+    "title": "Paraluman",
+    "artist": "Adie",
+    "id": "2jbf9EytR7fzpSrPWAYCf9",
+    "color": "#c5a187",
+    "lyric": "palagi kitang aawitan ng kundiman.",
+    "body": "if i were a musician, i think you would find yourself in every song i made. if i were a painter, i would spend decades trying to capture your beauty. perhaps these letters are my own way of doing that. whatever form my creativity takes, it seems to find its inspiration in you, my perfect muse."
+  },
+  {
+    "day": 5,
+    "title": "Bewitched",
+    "artist": "Laufey",
+    "id": "0pfpeTGQOWlGp6YUUbBD42",
+    "color": "#ba8966",
+    "lyric": "you bewitched me from the first time that you kissed me.",
+    "body": "i love that you can still make me nervous. there is something particularly amusing about losing my composure around someone i know so intimately. a kiss from you can interrupt an entire train of thought, and suddenly whatever i was about to say no longer seems important. i suppose i am still quite hopelessly enchanted by you."
+  },
+  {
+    "day": 6,
+    "title": "So Easy (To Fall In Love)",
+    "artist": "Olivia Dean",
+    "id": "6sGIMrtIzQjdzNndVxe397",
+    "color": "#b8b3ac",
+    "lyric": "saturday night and the rest of your life.",
+    "body": "i adore that you are someone i can be young and reckless with, yet also someone i can imagine growing old with. i want the spontaneous adventures, the ridiculous decisions, the excitement of being young and in love, and eventually the privilege of looking back on it all with you. you are both the adventure and the destination."
+  },
+  {
+    "day": 7,
+    "title": "Take A Chance With Me",
+    "artist": "NIKI",
+    "id": "0x7PmByJWVXdeipevd6KZS",
+    "color": "#a5a28c",
+    "lyric": "we only regret the chances we didn't take.",
+    "body": "i am thankful that at some point in our lives, we decided to take a chance on each other. neither of us could have known everything that would follow, nor how significant we would become to one another. knowing what i know now, i would gladly take that chance again, with all its uncertainties and everything it brought us."
   }
 ];
