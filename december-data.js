@@ -61,5 +61,41 @@ window.DECEMBER_TRACKS = [
     "color": "#a5a28c",
     "lyric": "we only regret the chances we didn't take.",
     "body": "i am thankful that at some point in our lives, we decided to take a chance on each other. neither of us could have known everything that would follow, nor how significant we would become to one another. knowing what i know now, i would gladly take that chance again, with all its uncertainties and everything it brought us."
+  },
+  {
+    "day": 8,
+    "title": "I GUESS I'M IN LOVE",
+    "artist": "Clinton Kane",
+    "id": "1dB1kzLOjTcmSHttRd8bnV",
+    "color": "#c8ad92",
+    "lyric": "how you love the things i hate about myself.",
+    "body": "you have shown me affection for parts of myself that i have never particularly liked. it amazes me that something i never considered be something you find endearing. being loved through your eyes has given me an entirely different perspective of myself, and that is something i will always be grateful for."
+  },
+  {
+    "day": 9,
+    "title": "Venus",
+    "artist": "Sleeping At Last",
+    "id": "4RJHyjSrcIGkFYpTkdkq2B",
+    "color": "#c5b4a7",
+    "lyric": "you’re as beautiful as endless.",
+    "body": "i could spend years studying the universe and still find myself more fascinated by you. there is something inexhaustible about your beauty, your mind, and everything that makes you who you are. perhaps even the universe, in all its vastness, would struggle to compete for my admiration."
+  },
+  {
+    "day": 10,
+    "title": "She Chose Me",
+    "artist": "Bruno Major",
+    "id": "6PGaHXbIW1oFf1ER258tLi",
+    "color": "#bca58a",
+    "lyric": "why was it i and nobody else?",
+    "body": "of all the people you could have met, admired, and fallen in love with, i am so lucky to be the person you chose. to receive your affection, to be wanted by you, and to have a place in your heart is a privilege i never want to take for granted. i am so proud and to be yours."
+  },
+  {
+    "day": 11,
+    "title": "Best Part",
+    "artist": "Daniel Caesar, H.E.R.",
+    "id": "4OBZT9EnhYIV17t4pGw7ig",
+    "color": "#c8a579",
+    "lyric": "if life is a movie, then you’re the best part.",
+    "body": "when i eventually look back on my life, i imagine there will be countless things worth remembering. accomplishments, adventures, places i’ve travelled, and dreams i’ve fulfilled. but among everything this lifetime could possibly offer me, i believe loving you will remain one of its most beautiful chapters."
   }
 ];
