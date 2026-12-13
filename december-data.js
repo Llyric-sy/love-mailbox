@@ -97,5 +97,77 @@ window.DECEMBER_TRACKS = [
     "color": "#c8a579",
     "lyric": "if life is a movie, then you’re the best part.",
     "body": "when i eventually look back on my life, i imagine there will be countless things worth remembering. accomplishments, adventures, places i’ve travelled, and dreams i’ve fulfilled. but among everything this lifetime could possibly offer me, i believe loving you will remain one of its most beautiful chapters."
+  },
+  {
+    "day": 12,
+    "title": "IT'S YOU (feat. keshi)",
+    "artist": "MAX, keshi",
+    "id": "7y3KgOPWTQazbkTSAoz7NY",
+    "color": "#c9a99b",
+    "lyric": "can we stay like this forever?",
+    "body": "there are times when i wish the day would last a little longer. usually when we’re lying beside each other, neither of us particularly eager to get up or go anywhere. i would happily surrender a few more hours of my day if it meant spending them in your arms, if i could."
+  },
+  {
+    "day": 13,
+    "title": "Soft Spot - Acoustic",
+    "artist": "keshi",
+    "id": "7FB6Nx7TK8y1Ke8dY6ROpQ",
+    "color": "#b8b0a4",
+    "lyric": "i hate to dance but i’ll dance for you.",
+    "body": "its so amusing how many exceptions i make for you. there are things i would ordinarily have very little interest in doing, yet the prospect of doing them with you makes them considerably more appealing. perhaps it is not the action itself that interests me, but the opportunity to share another experience with you."
+  },
+  {
+    "day": 14,
+    "title": "The Only Exception",
+    "artist": "Paramore",
+    "id": "3ZHfX6kbiY7JVsB63lLOLu",
+    "color": "#cbb18a",
+    "lyric": "you are the only exception.",
+    "body": "i find myself wanting to be held, spoiled, kissed and reassured in ways i would rarely admit to anyone else. you have a very exclusive claim to that side of me, my love."
+  },
+  {
+    "day": 15,
+    "title": "this is how you fall in love",
+    "artist": "Jeremy Zucker, Chelsea Cutler",
+    "id": "1aEsTgCsv8nOjEgyEoRCpS",
+    "color": "#aeb7b0",
+    "lyric": "let go and i’ll hold you.",
+    "body": "i want you to experience the liberty of expressing yourself without reservation - you can be sentimental, demanding, vulnerable, or as ridiculously affectionate as you please - knowing that you have someone who adores you through it all."
+  },
+  {
+    "day": 16,
+    "title": "Nothing",
+    "artist": "Bruno Major",
+    "id": "1lORkxEMmsCZqhoxcmk3A3",
+    "color": "#c5b49d",
+    "lyric": "there’s nothing like doing nothing with you.",
+    "body": "i love our days spent eating, playing games, watching things together and occasionally doing nothing together. there is a certain intimacy in being able to exist so comfortably around another person. no elaborate plans or itinerary, just the two of us enjoying each other’s company."
+  },
+  {
+    "day": 17,
+    "title": "UNDERSTAND",
+    "artist": "keshi",
+    "id": "72sfmdpuO5r8cBDgs7MqZZ",
+    "color": "#a99b8e",
+    "lyric": "you’re the only one who understands.",
+    "body": "i appreciate the extent to which you have come to know me. from recognising the slightest changes in my behaviour to understanding my peculiarities and the way my mind works. being known so intimately by another person is a rather wonderful experience, especially when that person continues to adore you after discovering so much about you."
+  },
+  {
+    "day": 18,
+    "title": "Room For You",
+    "artist": "grentperez, Lyn Lapid",
+    "id": "7G2om18d9kfV3aNtNfQkzA",
+    "color": "#b2b9a0",
+    "lyric": "there’ll forever be a room for you.",
+    "body": "as we grow older and get more responsibilities, i hope you never question whether there is room for you in my life. regardless of how occupied i become or how much i wish to accomplish, you are someone i intend to share those accomplishments with. i am building a future with you in mind, after all."
+  },
+  {
+    "day": 19,
+    "title": "For the Dancing and the Dreaming",
+    "artist": "Erutan",
+    "id": "6l61EFBU45uBfwj9ueJJVM",
+    "color": "#aeb5ba",
+    "lyric": "and gladly ride the waves of life if you will marry me.",
+    "body": "i want to experience the entirety of life with you. its adventures, its inconveniences, its triumphs and everything in between. i want to pursue our ambitions together, build a home together and eventually look back upon a lifetime of memories we created. there is no one else i would rather embark on such an adventure with."
   }
 ];
