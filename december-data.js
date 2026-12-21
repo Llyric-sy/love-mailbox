@@ -169,5 +169,32 @@ window.DECEMBER_TRACKS = [
     "color": "#aeb5ba",
     "lyric": "and gladly ride the waves of life if you will marry me.",
     "body": "i want to experience the entirety of life with you. its adventures, its inconveniences, its triumphs and everything in between. i want to pursue our ambitions together, build a home together and eventually look back upon a lifetime of memories we created. there is no one else i would rather embark on such an adventure with."
+  },
+  {
+    "day": 20,
+    "title": "love.",
+    "artist": "wave to earth",
+    "id": "5rDXfGMWI6S8wkXR0MHsvv",
+    "color": "#aeb8aa",
+    "lyric": "and only then can i see my eternity.",
+    "body": "eternity once seemed like an incomprehensible amount of time. nowadays, whenever i consider all the places i want to visit with you, the conversations we have yet to have and the countless experiences awaiting us, i begin to understand why people wish they could live forever. one lifetime with you almost seems insufficient."
+  },
+  {
+    "day": 21,
+    "title": "Sa Bawat Sandali",
+    "artist": "Amiel Sol",
+    "id": "06IkOr83qPqa3yYvrIjgxp",
+    "color": "#c5b19b",
+    "lyric": "ikaw ang pahinga sa bawat sandali.",
+    "body": "you spend so much of your life looking after others, and i hope you remember that you deserve to be looked after too. whenever you find yourself exhausted, overwhelmed or simply in need of affection, i hope your first instinct is to come to me. allow me to take care of you, my love."
+  },
+  {
+    "day": 22,
+    "title": "Constant",
+    "artist": "Jesse Barrera, Jeremy Passion",
+    "id": "12ZYXSzFJUSrFyO1u3Ylqx",
+    "color": "#b9aaa0",
+    "lyric": "you're the only constant thing in my world.",
+    "body": "i wonder what the older versions of ourselves will be like. how differently we might dress, what interests we might acquire, and what opinions we might have changed. i look forward to meeting every version of you that the coming years bring. however much we evolve, i hope we remain each other's favourite person."
   }
 ];
