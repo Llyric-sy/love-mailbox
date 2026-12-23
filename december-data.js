@@ -196,5 +196,86 @@ window.DECEMBER_TRACKS = [
     "color": "#b9aaa0",
     "lyric": "you're the only constant thing in my world.",
     "body": "i wonder what the older versions of ourselves will be like. how differently we might dress, what interests we might acquire, and what opinions we might have changed. i look forward to meeting every version of you that the coming years bring. however much we evolve, i hope we remain each other's favourite person."
+  },
+  {
+    "day": 23,
+    "title": "Turning Page",
+    "artist": "Sleeping At Last",
+    "id": "2kfGoV9a5dbSKCNmUWH2ZF",
+    "color": "#bcb1a6",
+    "lyric": "your love is my turning page.",
+    "body": "if someone had given me a glimpse of my life with you years ago, i doubt i would have believed them. to think that someone who was once a stranger would eventually become so deeply intertwined with my existence is fascinating. meeting you remains one of the most consequential and fortunate occurrences of my life."
+  },
+  {
+    "day": 24,
+    "title": "Christmas Tree",
+    "artist": "V",
+    "id": "186NCtNk1tUYS7c2DxgJ7O",
+    "color": "#a6b29e",
+    "lyric": "i just want to be where you are.",
+    "body": "i think i would be considerably less particular about where i spend my holidays if i knew i would be spending them with you. whether we are somewhere beautiful overseas or simply in the comfort of our own home, your company is what would make the occasion memorable. wherever life eventually takes us, i hope it takes us there together. merry christmas eve, my love."
+  },
+  {
+    "day": 25,
+    "title": "Perfect",
+    "artist": "Ed Sheeran",
+    "id": "0tgVpDi06FyKpA1z0VMD4v",
+    "color": "#c7a58f",
+    "lyric": "i see my future in your eyes.",
+    "body": "i hope that one day we get to decorate a christmas tree in a home of our own, hide presents from one another and wake up beside each other on christmas morning. i hope we develop our own traditions, recipes and ridiculous festive habits that we carry with us for decades. of all the things i could wish for this christmas, a lifetime of christmases with you remains my favourite. merry christmas, my beautiful girl. i love you immensely."
+  },
+  {
+    "day": 26,
+    "title": "the cutest pair",
+    "artist": "Regina Song",
+    "id": "0VVD95cRAppHSOGPYrfIG2",
+    "color": "#d4b3ac",
+    "lyric": "don't you think we'd be the cutest pair?",
+    "body": "i particularly adore how ridiculous we can be around each other. our peculiar conversations, our unnecessarily dramatic reactions and the things we find amusing that would probably make very little sense to anyone else. i am rather fond of the little world we have established between ourselves."
+  },
+  {
+    "day": 27,
+    "title": "Old Love",
+    "artist": "yuji, putri dahlia",
+    "id": "3W4U7TEgILGpq0EmquurtH",
+    "color": "#c4ad91",
+    "lyric": "i want to hold your hand and show what is love.",
+    "body": "i never want familiarity to diminish the effort i put into pursuing you. even after years of being together, i want to continue taking you on dates, buying you flowers, complimenting you and finding new ways to surprise you. being your boyfriend does not mean i have any less reason to court you."
+  },
+  {
+    "day": 28,
+    "title": "moonlight",
+    "artist": "Dhruv",
+    "id": "4d83gRvk3DHU5cWBbyOlSk",
+    "color": "#b0b2ba",
+    "lyric": "can i know what no one else knows?",
+    "body": "i love discovering the seemingly insignificant details about you. your childhood memories, your obscure preferences, the stories behind your habits and the things you rarely get an opportunity to talk about. i could listen to you talk for hours and still find myself curious about something else."
+  },
+  {
+    "day": 29,
+    "title": "peach eyes",
+    "artist": "wave to earth",
+    "id": "1V8s51MOKlmES1Vc9Erm89",
+    "color": "#d5b6a0",
+    "lyric": "you'll be my sunlight.",
+    "body": "sometimes i find myself admiring you when you are completely unaware of it. when you are concentrating on something, eating your food or simply looking elsewhere. there is something particularly lovely about witnessing your beauty when you are making absolutely no effort to appear beautiful."
+  },
+  {
+    "day": 30,
+    "title": "you!",
+    "artist": "LANY",
+    "id": "1vg0ZHaTvBwlNxLxyYrEvP",
+    "color": "#aab1ac",
+    "lyric": "you're the one i needed this whole time.",
+    "body": "there is a considerable amount of comfort in knowing that i have someone who believes in me. your encouragement means more to me than i think i adequately express. having you beside me makes me all the more enthusiastic about becoming the person i aspire to be."
+  },
+  {
+    "day": 31,
+    "title": "Pluto Projector",
+    "artist": "Rex Orange County",
+    "id": "64BjH0cofoZQLz7STwGqyw",
+    "color": "#c5ae83",
+    "lyric": "i hope the encore lasts forever.",
+    "body": "what a privilege it has been to spend another year loving you. as we approach the next, i find myself excited by the prospect of having another twelve months to make memories, discover new places, celebrate our accomplishments and simply enjoy being yours. whatever the coming year brings, i am considerably happier knowing i get to experience it with you. happy new year, my love. here's to many more."
   }
 ];
