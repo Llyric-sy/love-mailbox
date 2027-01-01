@@ -1,7 +1,7 @@
 'use strict';
 
 const JANUARY = Object.freeze({
-  1: {prompt:'a photo of us from today.', body:'another year of memories to make with you. i am so excited to see what this one has in store for us.', placement:'bottom-left'},
+  1: {prompt:'a photo of us from today.', body:'another year of memories to make with you. i can\'t wait to spend it together. i love you.', placement:'bottom-left'},
   2: {prompt:'a photo of something that made you smile today.', body:'i wish i could witness every little moment that brings you happiness. your smile remains one of my favourite sights.', placement:'top-right'},
   3: {prompt:'a photo of something you want more of this year.', body:'whatever you wish to accomplish or experience this year, i hope i get to be beside you for as much of it as possible.', placement:'bottom-center'},
   4: {prompt:'a photo of something that makes you feel at home.', body:'i hope that, wherever life takes us, we continue to find a sense of home in each other.', placement:'top-left'},
