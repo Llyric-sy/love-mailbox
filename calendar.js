@@ -128,16 +128,31 @@ $('uploadPhoto').addEventListener('click',choosePhoto);$('redoPhoto').addEventLi
 
 // Rendering uses the photograph's exact aspect ratio. The saved bitmap, rather
 // than a reconstructed overlay, is what is opened and downloaded next time.
-const SCRIPT = '"Snell Roundhand", "Apple Chancery", "Segoe Script", "URW Chancery L", "Z003", "Bradley Hand", cursive';
-function font(size){return 'italic '+size+'px '+SCRIPT}
+// Load the same real handwriting font before measuring or drawing the letter.
+// This avoids different system cursive fonts on iOS, Android and desktop.
+const SCRIPT = '"Mailbox Script"';
+let scriptFontPromise;
+function ensureScriptFont(){
+  if(!scriptFontPromise){
+    scriptFontPromise=Promise.resolve().then(()=>{
+      const face=new FontFace('Mailbox Script','url("fonts/OoohBaby-Regular.ttf") format("truetype")',{style:'normal',weight:'400'});
+      return face.load();
+    }).then(face=>{document.fonts.add(face);return face}).catch(()=>{
+      scriptFontPromise=null;
+      throw new Error('handwriting font unavailable');
+    });
+  }
+  return scriptFontPromise;
+}
+function font(size){return '400 '+size+'px '+SCRIPT}
 function wrap(ctx,text,width){
   const lines=[];let line='';
   for(const word of text.split(/\s+/)){const next=line?line+' '+word:word;if(line&&ctx.measureText(next).width>width){lines.push(line);line=word}else line=next}
   if(line)lines.push(line);return lines;
 }
 function layout(ctx,text,w,h,anchor){
-  const side=anchor.split('-')[1], centered=side==='center', edge=Math.min(w,h)*.045;
-  const maxWidth=w*(w/h<.8?.88:centered?.83:.68);
+  const side=anchor.split('-')[1], edge=Math.min(w,h)*.045;
+  const maxWidth=Math.min(w-2*edge,w*(w/h<.8?.88:.92));
   const maxHeight=h*.30;
   let size=Math.min(w*.075,h*.133),lines,step,height,dateSize;
   for(let i=0;i<65;i++){
@@ -166,11 +181,9 @@ function choosePlacement(ctx,body,w,h,preferred){
   const all=['top-left','top-center','top-right','bottom-left','bottom-center','bottom-right'];
   const candidates=all.map(anchor=>{
     const p=layout(ctx,body,w,h,anchor),s=sampleStats(ctx,w,h,p);
-    const light=s.avg<.51;
-    const conflict=light?s.bright:s.dark;
-    // Respect the date's intended rotation unless another spot materially
-    // improves readability. Smooth areas are less likely to cover detail.
-    return {...p,light,conflict,score:Math.abs(s.avg-.5)*.9-s.variance*.9-conflict*.55+(anchor===preferred?.17:0)};
+    // Warm ivory is always used, so darker, calmer areas offer more contrast.
+    // Keep the date's intended alignment unless a different region is clearer.
+    return {...p,avg:s.avg,bright:s.bright,score:(1-s.avg)*.8-s.variance*.4-s.bright*.4+(anchor===preferred?.24:0)};
   });
   return candidates.sort((a,b)=>b.score-a.score)[0];
 }
@@ -183,7 +196,7 @@ function decodeImage(file){
   });
 }
 async function composePhoto(file,entry){
-  const image=await decodeImage(file);
+  const [image]=await Promise.all([decodeImage(file),ensureScriptFont()]);
   if(!image.naturalWidth||!image.naturalHeight)throw new Error('invalid image');
   const factor=Math.min(1,2560/Math.max(image.naturalWidth,image.naturalHeight));
   const canvas=document.createElement('canvas');
@@ -193,25 +206,39 @@ async function composePhoto(file,entry){
   if(!ctx)throw new Error('canvas unavailable');
   ctx.fillStyle='#f7f0e5';ctx.fillRect(0,0,w,h);ctx.drawImage(image,0,0,w,h);
   const p=choosePlacement(ctx,entry.body,w,h,entry.placement);
-  const fg=p.light?'#fff7e8':'#30271e',shadow=p.light?'rgba(24,18,12,.90)':'rgba(255,249,233,.92)';
-  // A subtle, localized fade is only applied when the underlying area has
-  // mixed light/dark pixels. No solid panel, no alteration of framing.
-  if(p.conflict>.13){
-    const bottom=p.anchor.startsWith('bottom'),start=bottom?p.y-p.size*.9:p.y+p.height+p.size*.9,end=bottom?h:0;
-    const gradient=ctx.createLinearGradient(0,start,0,end);
-    gradient.addColorStop(0,'transparent');gradient.addColorStop(1,p.light?'rgba(22,16,10,.30)':'rgba(255,247,230,.28)');
-    ctx.fillStyle=gradient;
-    ctx.fillRect(0,Math.min(start,end),w,Math.abs(end-start));
+  const fg='#fff4dd',shadow='rgba(35,25,18,.82)';
+  // Keep the same gentle cream text on every image. On particularly bright
+  // photos, fade only the nearby edge behind the text, never a solid panel.
+  if(p.avg>.44||p.bright>.18){
+    const bottom=p.anchor.startsWith('bottom');
+    const start=bottom?Math.max(0,p.y-p.size):Math.min(h,p.y+p.height+p.size);
+    const end=bottom?h:0;
+    const strength=Math.min(.52,.10+p.bright*.36+Math.max(0,p.avg-.37)*.37);
+    if(start!==end){
+      const gradient=ctx.createLinearGradient(0,start,0,end);
+      const ramp=Math.max(.08,Math.min(.55,p.size/Math.abs(end-start)));
+      gradient.addColorStop(0,'transparent');
+      gradient.addColorStop(ramp,'rgba(36,25,17,'+(strength*.82)+')');
+      gradient.addColorStop(1,'rgba(36,25,17,'+strength+')');
+      ctx.fillStyle=gradient;
+      ctx.fillRect(0,Math.min(start,end),w,Math.abs(end-start));
+    }
   }
   ctx.textBaseline='alphabetic';ctx.textAlign=p.side==='center'?'center':p.side==='right'?'right':'left';
   const x=p.side==='center'?w/2:p.side==='right'?p.x+p.width:p.x;
   function line(text,y,size){
-    ctx.font=font(size);ctx.fillStyle=fg;ctx.strokeStyle=shadow;ctx.lineWidth=Math.max(.6,size*.028);ctx.lineJoin='round';
-    ctx.shadowColor=shadow;ctx.shadowBlur=Math.max(1,size*.075);ctx.shadowOffsetY=size*.025;
-    ctx.strokeText(text,x,y);ctx.fillText(text,x,y);
+    ctx.save();
+    ctx.font=font(size);ctx.fillStyle=fg;
+    ctx.shadowColor=shadow;ctx.shadowBlur=Math.max(1.5,size*.115);ctx.shadowOffsetY=size*.035;
+    ctx.fillText(text,x,y);
+    // A very small same-colour stroke brings up the monoline weight without
+    // creating the contrasting outlined appearance of the previous font.
+    ctx.shadowColor='transparent';ctx.strokeStyle=fg;
+    ctx.lineWidth=Math.max(.3,size*.015);ctx.lineJoin='round';ctx.strokeText(text,x,y);
+    ctx.restore();
   }
   p.lines.forEach((l,i)=>line(l,p.y+p.size*.9+i*p.step,p.size));
-  line(pad(entry.day)+' january 2027',p.y+p.lines.length*p.step+p.dateSize*.89,p.dateSize);
+  line(pad(entry.day)+' jan 2027',p.y+p.lines.length*p.step+p.dateSize*.89,p.dateSize);
   const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('export failed')),'image/jpeg',.94));
   return blob;
 }
@@ -230,7 +257,7 @@ $('photoInput').addEventListener('change',async e=>{
       if(currentBlob){setStatus('the replacement could not be saved. your previous photo is still here.')}
       else{displayPhoto(blob);setStatus('your device could not store this photo. please save it to your photos now.')}
     }
-  }catch{setStatus('this photo could not be opened. please try another image.')}
+  }catch(error){setStatus(error.message==='handwriting font unavailable'?'the handwriting font could not be loaded. please try again.':'this photo could not be opened. please try another image.')}
   finally{if(active===entry)setBusy(false);e.target.value=''}
 });
 $('savePhoto').addEventListener('click',async()=>{
