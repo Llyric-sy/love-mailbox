@@ -9,7 +9,6 @@ const JANUARY = Object.freeze({
   6: {prompt:'a photo from your journey today.', body:'safe travels, my love. enjoy every little adventure awaiting you, and know that someone back home will be missing you terribly.', placement:'top-center'}
 });
 const MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
-const THEMES = ['', 'first pages.', 'growing closer.', 'heavenly bodies.', 'meaningful petals.', 'little eternities.', 'painted scenery.', 'beloved memories.', 'the road after the storm.', 'to and from.', '', ''];
 const pad = n => String(n).padStart(2,'0');
 const keyFor = (y,m,d) => y+'-'+pad(m+1)+'-'+pad(d);
 const dateFor = (y,m,d) => new Date(y,m,d,6,0,0,0);
@@ -36,7 +35,6 @@ function syncUrl(){history.replaceState(null,'','?year='+year+'&month='+(month+1
 function showCalendar(){
   document.querySelectorAll('[data-year]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.year===year)));
   $('monthSelect').value=month;
-  $('monthSubtitle').textContent=year===2027 && month===0?'a month of little memories.':year===2026?THEMES[month]:'';
   $('prevMonth').disabled=year===2026 && month===0;
   $('nextMonth').disabled=year===2027 && month===11;
   const days=$('days');
@@ -59,7 +57,6 @@ function showCalendar(){
     days.append(button);
   }
   $('archiveLink').hidden=year!==2026;
-  $('calendarNote').textContent=year===2027&&month===0?'a new letter at 6 am, your local time.':year===2026?'little pieces of last year.':'letters will appear here when they are ready.';
 }
 MONTHS.forEach((m,i)=>$('monthSelect').add(new Option(m,i)));
 $('monthSelect').addEventListener('change',e=>{month=+e.target.value;syncUrl();showCalendar()});
